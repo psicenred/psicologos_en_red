@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { AdminContabilidadSection } from '@/components/features/admin/AdminContabilidadSection';
+import { AdminFormacionContinuaSection } from '@/components/features/admin/AdminFormacionContinuaSection';
 import { AdminShell } from '@/components/features/admin/AdminShell';
 import { AdminWhatsappSection } from '@/components/features/admin/AdminWhatsappSection';
 import {
@@ -30,6 +31,7 @@ export function PanelAdminApp({
       {section === 'contabilidad' && <AdminContabilidadSection />}
       {section === 'whatsapp' && <AdminWhatsappSection />}
       {section === 'blog' && <AdminBlogSection initialData={initialData} />}
+      {section === 'formacion-continua' && <AdminFormacionContinuaSection />}
       {section === 'configuracion' && <AdminConfigSection initialData={initialData} />}
     </AdminShell>
   );

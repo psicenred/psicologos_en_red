@@ -15,6 +15,7 @@ export const ADMIN_SECTION_TITLES: Record<string, string> = {
   contabilidad: 'Contabilidad',
   whatsapp: 'WhatsApp',
   blog: 'Gestor de Blog',
+  'formacion-continua': 'Formación Continua',
   configuracion: 'Configuración',
 };
 
@@ -26,6 +27,7 @@ const NAV = [
   { id: 'contabilidad', label: 'Contabilidad', icon: '💰' },
   { id: 'whatsapp', label: 'WhatsApp', icon: '💬' },
   { id: 'blog', label: 'Blog', icon: '📝' },
+  { id: 'formacion-continua', label: 'Formación Continua', icon: '🎓' },
   { id: 'configuracion', label: 'Configuración', icon: '⚙️' },
 ];
 
