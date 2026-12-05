@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 export function isMobileViewport(): boolean {
   if (typeof window === 'undefined') return false;
@@ -62,24 +62,28 @@ export function bumpVideoLayout(): void {
 
 /**
  * Pantalla completa para videollamada.
- * En móvil usa pseudo-fullscreen (CSS y/o portal a body) porque iOS
- * no soporta requestFullscreen en divs.
+ * En móvil usa pseudo-fullscreen (CSS) porque iOS no soporta
+ * requestFullscreen en divs. No mueve el iframe de Daily.
  */
 export function useVideoFullscreen(containerRef: React.RefObject<HTMLElement | null>) {
   const [pseudoFs, setPseudoFs] = useState(false);
   const [nativeFs, setNativeFs] = useState(false);
+  const pseudoFsRef = useRef(false);
+  const nativeFsRef = useRef(false);
 
   const isFullscreen = pseudoFs || nativeFs;
 
   const clearPseudo = useCallback(() => {
     document.body.classList.remove('video-pseudo-fullscreen');
     document.documentElement.classList.remove('video-pseudo-fullscreen');
+    pseudoFsRef.current = false;
     setPseudoFs(false);
   }, []);
 
   const enterPseudoFullscreen = useCallback(() => {
     document.documentElement.classList.add('video-pseudo-fullscreen');
     document.body.classList.add('video-pseudo-fullscreen');
+    pseudoFsRef.current = true;
     setPseudoFs(true);
     bumpVideoLayout();
   }, []);
@@ -89,11 +93,13 @@ export function useVideoFullscreen(containerRef: React.RefObject<HTMLElement | n
       exitNativeFullscreen();
     }
     clearPseudo();
+    nativeFsRef.current = false;
+    setNativeFs(false);
     bumpVideoLayout();
   }, [clearPseudo]);
 
   const toggleFullscreen = useCallback(() => {
-    if (pseudoFs || getFullscreenElement()) {
+    if (pseudoFsRef.current || getFullscreenElement()) {
       exitFullscreen();
       return;
     }
@@ -101,7 +107,7 @@ export function useVideoFullscreen(containerRef: React.RefObject<HTMLElement | n
     const el = containerRef.current;
     if (!el) return;
 
-    // Móvil / iOS: siempre pseudo-fullscreen
+    // Móvil / iOS: siempre pseudo-fullscreen (CSS, sin mover el DOM)
     if (isMobileViewport()) {
       enterPseudoFullscreen();
       return;
@@ -112,21 +118,27 @@ export function useVideoFullscreen(containerRef: React.RefObject<HTMLElement | n
     if (!ok) {
       enterPseudoFullscreen();
     }
-  }, [containerRef, enterPseudoFullscreen, exitFullscreen, pseudoFs]);
+  }, [containerRef, enterPseudoFullscreen, exitFullscreen]);
 
+  // Listeners estables: NO depender de pseudoFs (si no, el cleanup
+  // quita las clases justo al entrar en pantalla completa).
   useEffect(() => {
     function onFullscreenChange() {
       const active = !!getFullscreenElement();
+      nativeFsRef.current = active;
       setNativeFs(active);
-      if (!active) {
-        clearPseudo();
+      // Solo limpiar CSS si salimos del fullscreen nativo y no estamos
+      // en modo pseudo a propósito.
+      if (!active && !pseudoFsRef.current) {
+        document.body.classList.remove('video-pseudo-fullscreen');
+        document.documentElement.classList.remove('video-pseudo-fullscreen');
       }
       bumpVideoLayout();
     }
 
     function onKeyDown(e: KeyboardEvent) {
       if (e.key !== 'Escape') return;
-      if (!pseudoFs && !getFullscreenElement()) return;
+      if (!pseudoFsRef.current && !getFullscreenElement()) return;
       e.preventDefault();
       e.stopPropagation();
       exitFullscreen();
@@ -140,10 +152,11 @@ export function useVideoFullscreen(containerRef: React.RefObject<HTMLElement | n
       document.removeEventListener('fullscreenchange', onFullscreenChange);
       document.removeEventListener('webkitfullscreenchange', onFullscreenChange);
       document.removeEventListener('keydown', onKeyDown, true);
+      // Al desmontar la sección de video, sí limpiar clases.
       document.body.classList.remove('video-pseudo-fullscreen');
       document.documentElement.classList.remove('video-pseudo-fullscreen');
     };
-  }, [clearPseudo, exitFullscreen, pseudoFs]);
+  }, [exitFullscreen]);
 
   return {
     toggleFullscreen,
