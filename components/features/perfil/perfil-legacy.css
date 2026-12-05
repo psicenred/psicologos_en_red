@@ -890,57 +890,6 @@
   position: relative;
 }
 
-/* Overlay en document.body — escapa overflow de .perfil-main (iOS Safari) */
-.video-fs-portal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 2147483000;
-  width: 100vw;
-  width: 100dvw;
-  height: 100vh;
-  height: 100svh;
-  height: 100dvh;
-  background: #000;
-  overflow: hidden;
-  padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0)
-    env(safe-area-inset-bottom, 0) env(safe-area-inset-left, 0);
-  box-sizing: border-box;
-}
-
-.video-fs-portal-overlay .perfil-video-container,
-.video-fs-portal-overlay #jitsi-container {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  border-radius: 0 !important;
-  margin: 0 !important;
-  box-shadow: none !important;
-  overflow: hidden !important;
-  background: #000 !important;
-}
-
-.video-fs-portal-overlay .daily-room-root,
-.video-fs-portal-overlay #jitsi-container > div {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  min-height: 0 !important;
-  border-radius: 0 !important;
-}
-
-.video-fs-portal-overlay iframe {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-}
-
 .btn-pantalla-completa-video {
   padding: 8px 14px;
   background: #1a1a2e;
@@ -956,12 +905,26 @@
   background: #16213e;
 }
 
-/* Pseudo fullscreen en móvil (iOS no soporta requestFullscreen en elementos) */
+/* Pseudo fullscreen in-place: no se mueve el iframe (Daily sigue vivo).
+ * Se anula overflow/transform de ancestros para que position:fixed cubra el viewport en iOS. */
 html.video-pseudo-fullscreen,
 body.video-pseudo-fullscreen {
   overflow: hidden !important;
   height: 100% !important;
+  width: 100% !important;
   overscroll-behavior: none;
+  touch-action: none;
+}
+
+body.video-pseudo-fullscreen .perfil-body,
+body.video-pseudo-fullscreen .perfil-layout,
+body.video-pseudo-fullscreen .perfil-main {
+  overflow: visible !important;
+  transform: none !important;
+  filter: none !important;
+  contain: none !important;
+  perspective: none !important;
+  -webkit-overflow-scrolling: auto !important;
 }
 
 body.video-pseudo-fullscreen .perfil-mobile-header,
@@ -972,43 +935,53 @@ body.video-pseudo-fullscreen .dash-card {
   display: none !important;
 }
 
+body.video-pseudo-fullscreen .perfil-main {
+  padding: 0 !important;
+  margin: 0 !important;
+  position: static !important;
+  background: #000 !important;
+}
+
 body.video-pseudo-fullscreen #seccion-video {
   padding: 0 !important;
   margin: 0 !important;
   max-height: none !important;
-  overflow: hidden !important;
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 99998 !important;
+  overflow: visible !important;
+  position: static !important;
   background: #000 !important;
+  z-index: auto !important;
 }
 
-body.video-pseudo-fullscreen .perfil-main {
-  padding: 0 !important;
-  overflow: hidden !important;
-}
-
+/* El slot y el contenedor Daily se fijan al viewport sin salir del árbol DOM */
+body.video-pseudo-fullscreen .perfil-video-slot,
 body.video-pseudo-fullscreen #jitsi-container,
 body.video-pseudo-fullscreen .perfil-video-container {
   position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
   inset: 0 !important;
-  z-index: 99999 !important;
+  z-index: 2147483000 !important;
   width: 100vw !important;
   width: 100dvw !important;
   height: 100vh !important;
   height: 100svh !important;
   height: 100dvh !important;
+  max-width: none !important;
   max-height: none !important;
   min-height: 0 !important;
   border-radius: 0 !important;
   margin: 0 !important;
+  padding: 0 !important;
   box-shadow: none !important;
   overflow: hidden !important;
   background: #000 !important;
 }
 
 body.video-pseudo-fullscreen #jitsi-container > .daily-room-root,
-body.video-pseudo-fullscreen #jitsi-container > div {
+body.video-pseudo-fullscreen #jitsi-container > div,
+body.video-pseudo-fullscreen .perfil-video-slot .daily-room-root {
   position: absolute !important;
   inset: 0 !important;
   width: 100% !important;
@@ -1018,7 +991,8 @@ body.video-pseudo-fullscreen #jitsi-container > div {
   border-radius: 0 !important;
 }
 
-body.video-pseudo-fullscreen #jitsi-container iframe {
+body.video-pseudo-fullscreen #jitsi-container iframe,
+body.video-pseudo-fullscreen .perfil-video-slot iframe {
   position: absolute !important;
   inset: 0 !important;
   width: 100% !important;

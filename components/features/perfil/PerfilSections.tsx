@@ -9,7 +9,6 @@ import {
   bumpVideoLayout,
   useVideoFullscreen,
 } from '@/lib/hooks/useVideoFullscreen';
-import { VIDEO_MOBILE_FS_USE_PORTAL } from '@/lib/video/fullscreen-flags';
 import { ReagendarDialog } from '@/components/features/citas/ReagendarDialog';
 import { formatEtiquetaSesion } from '@/lib/booking/format-servicio';
 import { PerfilAgendarDialog } from '@/components/features/perfil/PerfilAgendarDialog';
@@ -455,7 +454,6 @@ export function PerfilVideoSection({
   onLeave: () => void;
 }) {
   const slotRef = useRef<HTMLDivElement>(null);
-  const overlayRef = useRef<HTMLDivElement>(null);
   const [hostEl] = useState(() => {
     if (typeof document === 'undefined') return null;
     const el = document.createElement('div');
@@ -470,32 +468,18 @@ export function PerfilVideoSection({
     toggleFullscreen,
     exitFullscreen,
     isFullscreen,
-    isPseudoFullscreen,
     buttonLabel,
   } = useVideoFullscreen(containerRef);
 
-  const usePortal = VIDEO_MOBILE_FS_USE_PORTAL && isPseudoFullscreen;
-  const [keepOverlay, setKeepOverlay] = useState(false);
-  const showOverlay = usePortal || keepOverlay;
-
+  // Montar el host una sola vez en el slot. Nunca reparentizar: mover el
+  // iframe de Daily corta la llamada en móvil.
   useLayoutEffect(() => {
-    if (usePortal) setKeepOverlay(true);
-  }, [usePortal]);
-
-  useLayoutEffect(() => {
-    if (!hostEl) return;
-    if (usePortal && overlayRef.current) {
-      if (hostEl.parentElement !== overlayRef.current) {
-        overlayRef.current.appendChild(hostEl);
-      }
-    } else if (slotRef.current) {
-      if (hostEl.parentElement !== slotRef.current) {
-        slotRef.current.appendChild(hostEl);
-      }
-      if (!usePortal) setKeepOverlay(false);
+    if (!hostEl || !slotRef.current) return;
+    if (hostEl.parentElement !== slotRef.current) {
+      slotRef.current.appendChild(hostEl);
     }
     bumpVideoLayout();
-  }, [usePortal, showOverlay, hostEl]);
+  }, [hostEl]);
 
   useEffect(() => {
     return () => {
@@ -555,24 +539,8 @@ export function PerfilVideoSection({
           {buttonLabel}
         </button>
       </header>
-      <div
-        ref={slotRef}
-        className="perfil-video-slot"
-        aria-hidden={usePortal || undefined}
-      />
+      <div ref={slotRef} className="perfil-video-slot" />
       {videoUi}
-      {showOverlay
-        ? createPortal(
-            <div
-              ref={overlayRef}
-              className="video-fs-portal-overlay"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Videollamada a pantalla completa"
-            />,
-            document.body,
-          )
-        : null}
     </div>
   );
 }
