@@ -122,6 +122,12 @@ async function asegurarSecuenciaRecordatorioPostCita(): Promise<void> {
   }
 }
 
+/**
+ * Recordatorios 15/30/60 días desde la última cita realizada.
+ * - Última realizada por FECHA/HORA (no MAX(id)).
+ * - No envía si hay cita futura pendiente/confirmada.
+ * - Un solo correo/WhatsApp por ejecución (hito más alto pendiente).
+ */
 export async function ejecutarRecordatoriosPostCita(): Promise<{
   enviados: number;
 }> {
@@ -131,19 +137,25 @@ export async function ejecutarRecordatoriosPostCita(): Promise<{
 
   try {
     const res = await query(`
-      SELECT c.paciente_id, c.id AS cita_id, c.fecha
+      SELECT c.paciente_id, c.id AS cita_id, c.fecha,
+             (CURRENT_DATE - c.fecha)::int AS dias_desde
       FROM citas c
       INNER JOIN (
-        SELECT paciente_id, MAX(id) AS max_id
-        FROM citas WHERE estado = 'realizada'
-        GROUP BY paciente_id
-      ) u ON c.paciente_id = u.paciente_id AND c.id = u.max_id
+        SELECT DISTINCT ON (paciente_id) id
+        FROM citas
+        WHERE estado = 'realizada' AND paciente_id IS NOT NULL
+        ORDER BY paciente_id, fecha DESC, hora DESC NULLS LAST, id DESC
+      ) u ON c.id = u.id
       WHERE c.estado = 'realizada'
+        AND (CURRENT_DATE - c.fecha) >= 15
         AND NOT EXISTS (
           SELECT 1 FROM citas c2
           WHERE c2.paciente_id = c.paciente_id
             AND c2.estado IN ('pendiente', 'confirmada')
-            AND ${sqlCitaInstant('c2')} > NOW()
+            AND (
+              c2.fecha >= CURRENT_DATE
+              OR ${sqlCitaInstant('c2')} > NOW()
+            )
         )
     `);
 
@@ -152,10 +164,10 @@ export async function ejecutarRecordatoriosPostCita(): Promise<{
         paciente_id: number;
         cita_id: number;
         fecha: Date | string;
+        dias_desde: number | string;
       };
-      const diasDesde = Math.floor(
-        (Date.now() - new Date(r.fecha).getTime()) / (24 * 60 * 60 * 1000),
-      );
+      const diasDesde = parseInt(String(r.dias_desde), 10);
+      if (!Number.isFinite(diasDesde) || diasDesde < 15) continue;
 
       const userRow = await query(
         'SELECT nombre, email, telefono FROM usuarios WHERE id = $1',
@@ -196,8 +208,55 @@ export async function ejecutarRecordatoriosPostCita(): Promise<{
         | undefined;
       if (!flags) continue;
 
-      if (diasDesde >= 15 && !flags.enviado_dia_15_at) {
-        try {
+      try {
+        if (diasDesde >= 60 && !flags.enviado_dia_60_at) {
+          if (usuario.email) {
+            await sendMail({
+              to: usuario.email,
+              bcc: 'contacto@psicologosenred.com',
+              subject: `${primerNombre}, queremos apoyarte a retomar tu bienestar`,
+              html: htmlRecordatorioPostCitaDia60({
+                nombre,
+                primerNombre,
+                enlaceLogin,
+              }),
+            });
+          }
+          await enviarWhatsapp(
+            usuario.telefono,
+            waRecordatorioPostCitaDia60({ primerNombre, enlaceLogin }),
+          );
+          await query(
+            `UPDATE recordatorio_post_cita
+             SET enviado_dia_60_at = NOW(),
+                 enviado_dia_30_at = COALESCE(enviado_dia_30_at, NOW()),
+                 enviado_dia_15_at = COALESCE(enviado_dia_15_at, NOW())
+             WHERE paciente_id = $1 AND cita_id = $2`,
+            [r.paciente_id, r.cita_id],
+          );
+          enviados++;
+        } else if (diasDesde >= 30 && !flags.enviado_dia_30_at) {
+          if (usuario.email) {
+            await sendMail({
+              to: usuario.email,
+              bcc: 'contacto@psicologosenred.com',
+              subject: 'Un mes de tu última sesión: Reconecta con tus metas',
+              html: htmlRecordatorioPostCitaDia30({ nombre, enlaceLogin }),
+            });
+          }
+          await enviarWhatsapp(
+            usuario.telefono,
+            waRecordatorioPostCitaDia30({ primerNombre, enlaceLogin }),
+          );
+          await query(
+            `UPDATE recordatorio_post_cita
+             SET enviado_dia_30_at = NOW(),
+                 enviado_dia_15_at = COALESCE(enviado_dia_15_at, NOW())
+             WHERE paciente_id = $1 AND cita_id = $2`,
+            [r.paciente_id, r.cita_id],
+          );
+          enviados++;
+        } else if (diasDesde >= 15 && !flags.enviado_dia_15_at) {
           if (usuario.email) {
             await sendMail({
               to: usuario.email,
@@ -219,61 +278,15 @@ export async function ejecutarRecordatoriosPostCita(): Promise<{
             [r.paciente_id, r.cita_id],
           );
           enviados++;
-        } catch (e) {
-          console.error('Error recordatorio día 15', r.paciente_id, (e as Error).message);
         }
-      }
-
-      if (diasDesde >= 30 && !flags.enviado_dia_30_at) {
-        try {
-          if (usuario.email) {
-            await sendMail({
-              to: usuario.email,
-              bcc: 'contacto@psicologosenred.com',
-              subject: 'Un mes de tu última sesión: Reconecta con tus metas',
-              html: htmlRecordatorioPostCitaDia30({ nombre, enlaceLogin }),
-            });
-          }
-          await enviarWhatsapp(
-            usuario.telefono,
-            waRecordatorioPostCitaDia30({ primerNombre, enlaceLogin }),
-          );
-          await query(
-            'UPDATE recordatorio_post_cita SET enviado_dia_30_at = NOW() WHERE paciente_id = $1 AND cita_id = $2',
-            [r.paciente_id, r.cita_id],
-          );
-          enviados++;
-        } catch (e) {
-          console.error('Error recordatorio día 30', r.paciente_id, (e as Error).message);
-        }
-      }
-
-      if (diasDesde >= 60 && !flags.enviado_dia_60_at) {
-        try {
-          if (usuario.email) {
-            await sendMail({
-              to: usuario.email,
-              bcc: 'contacto@psicologosenred.com',
-              subject: `${primerNombre}, queremos apoyarte a retomar tu bienestar`,
-              html: htmlRecordatorioPostCitaDia60({
-                nombre,
-                primerNombre,
-                enlaceLogin,
-              }),
-            });
-          }
-          await enviarWhatsapp(
-            usuario.telefono,
-            waRecordatorioPostCitaDia60({ primerNombre, enlaceLogin }),
-          );
-          await query(
-            'UPDATE recordatorio_post_cita SET enviado_dia_60_at = NOW() WHERE paciente_id = $1 AND cita_id = $2',
-            [r.paciente_id, r.cita_id],
-          );
-          enviados++;
-        } catch (e) {
-          console.error('Error recordatorio día 60', r.paciente_id, (e as Error).message);
-        }
+      } catch (e) {
+        console.error(
+          'Error recordatorio post-cita',
+          r.paciente_id,
+          'cita',
+          r.cita_id,
+          (e as Error).message,
+        );
       }
     }
   } catch (e) {
