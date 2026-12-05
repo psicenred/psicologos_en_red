@@ -23,6 +23,30 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: '/academia',
+        destination: '/formacion-continua',
+        permanent: true,
+      },
+      {
+        source: '/en/academia',
+        destination: '/en/formacion-continua',
+        permanent: true,
+      },
+      {
+        source: '/academia/:path*',
+        destination: '/formacion-continua',
+        permanent: true,
+      },
+      {
+        source: '/en/academia/:path*',
+        destination: '/en/formacion-continua',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

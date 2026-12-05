@@ -231,7 +231,7 @@ function WelcomeModal({ open, onClose }: { open: boolean; onClose: () => void })
               >
                 {t('coupleTherapy')}
               </Link>
-              <Link href="/academia" className="modal-bienvenida-opcion" onClick={close}>
+              <Link href="/formacion-continua" className="modal-bienvenida-opcion" onClick={close}>
                 {t('diplomas')}
               </Link>
             </div>
@@ -357,7 +357,7 @@ function WelcomeModal({ open, onClose }: { open: boolean; onClose: () => void })
                 {t('goCatalog')}
               </Link>
               <Link
-                href="/academia"
+                href="/formacion-continua"
                 className="modal-bienvenida-btn modal-bienvenida-btn-cta"
                 onClick={close}
               >

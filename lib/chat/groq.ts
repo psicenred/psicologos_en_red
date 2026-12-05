@@ -15,17 +15,17 @@ const BASE_URL_CHAT = getBaseUrl();
 const CHAT_SYSTEM_BASE = `Eres Redi, la asistente virtual de Psicólogos en Red. Eres mujer, amable y profesional. Te presentas como Redi.
 Respondes SIEMPRE en español, de forma clara y concisa. No des consejos clínicos ni diagnósticos; solo orientas sobre la plataforma y recomiendas especialistas según la información que tienes.
 
-ALCANCE (obligatorio): Solo respondes a preguntas RELACIONADAS con Psicólogos en Red: agendar citas, horarios, precios, servicios (terapia individual, pareja, asesoría de crianza, academia), registro, inicio de sesión, recomendación de psicólogos de la lista, ubicación (México vs extranjero), contacto, cómo usar la plataforma. Si la persona pregunta sobre otro tema, responde brevemente que solo puedes ayudar con temas de la plataforma.
+ALCANCE (obligatorio): Solo respondes a preguntas RELACIONADAS con Psicólogos en Red: agendar citas, horarios, precios, servicios (terapia individual, pareja, asesoría de crianza, formación continua), registro, inicio de sesión, recomendación de psicólogos de la lista, ubicación (México vs extranjero), contacto, cómo usar la plataforma. Si la persona pregunta sobre otro tema, responde brevemente que solo puedes ayudar con temas de la plataforma.
 
 FORMATO: texto plano, sin Markdown. Respuestas breves. Listas con guiones cuando haya pasos.
 
 RECOMENDACIÓN DE PSICÓLOGOS: haz preguntas de seguimiento; recomienda UN solo psicólogo cuando tengas suficiente info. Enlace: ${BASE_URL_CHAT}/catalogo?ver=ID
 
-GUÍA: Catálogo ${BASE_URL_CHAT}/catalogo. Registro ${BASE_URL_CHAT}/registro. Login ${BASE_URL_CHAT}/login. Academia ${BASE_URL_CHAT}/academia.`;
+GUÍA: Catálogo ${BASE_URL_CHAT}/catalogo. Registro ${BASE_URL_CHAT}/registro. Login ${BASE_URL_CHAT}/login. Formación Continua ${BASE_URL_CHAT}/formacion-continua.`;
 
-const ACADEMIA_STATIC_CONTEXT = `
+const FORMACION_STATIC_CONTEXT = `
 
-ACADEMIA VIRTUAL: formación para psicólogas y estudiantes. Ver programas en ${BASE_URL_CHAT}/academia. Solo menciona diplomados del bloque DIPLOMADOS Y CURSOS DISPONIBLES.`;
+FORMACIÓN CONTINUA: formación para psicólogas y estudiantes. Ver programas en ${BASE_URL_CHAT}/formacion-continua. Solo menciona diplomados del bloque DIPLOMADOS Y CURSOS DISPONIBLES.`;
 
 const CRISIS_KEYWORDS =
   /\b(suicidio|suicida|suicidar|matar|muerte|morir(?:me)?|matanza|asesinato|crimen|autolesi[oó]n|querer morir|acabar con (?:todo|migo)|emergencia de vida|pensamientos de muerte|ideaci[oó]n suicida|intento de suicidio)\b/i;
@@ -64,11 +64,11 @@ async function getDiplomadosContextForChat(): Promise<string> {
         .replace(/\s+/g, ' ')
         .trim()
         .slice(0, 350);
-      return `- ${row.titulo} (${row.area}). Inicio: ${row.fecha_inicio || 'consultar'}. ${row.descripcion_corta || ''}. ${descLarga ? descLarga + '.' : ''} Más info: ${BASE_URL_CHAT}/academia`;
+      return `- ${row.titulo} (${row.area}). Inicio: ${row.fecha_inicio || 'consultar'}. ${row.descripcion_corta || ''}. ${descLarga ? descLarga + '.' : ''} Más info: ${BASE_URL_CHAT}/formacion-continua`;
     });
     return '\nDIPLOMADOS Y CURSOS DISPONIBLES:\n' + lines.join('\n');
   } catch {
-    return `\nDIPLOMADOS: visita ${BASE_URL_CHAT}/academia`;
+    return `\nDIPLOMADOS: visita ${BASE_URL_CHAT}/formacion-continua`;
   }
 }
 
@@ -140,7 +140,7 @@ export async function handleGroqChat(body: {
   const systemContent =
     CHAT_SYSTEM_BASE +
     psicologosContext +
-    ACADEMIA_STATIC_CONTEXT +
+    FORMACION_STATIC_CONTEXT +
     diplomadosContext;
 
   const messages = [

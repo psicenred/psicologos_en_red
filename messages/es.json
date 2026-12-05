@@ -6,7 +6,7 @@
   "nav": {
     "home": "Inicio",
     "psychologists": "Psicólogos",
-    "academy": "Academia",
+    "academy": "Formación Continua",
     "blog": "Blog",
     "myProfile": "Mi Perfil",
     "userProfile": "Perfil de usuario",
@@ -47,9 +47,9 @@
     "serviceOnlineTitle": "Psicoterapia Online",
     "serviceOnlineText": "Apoyo profesional, seguro y confidencial. Acompañamiento efectivo para ansiedad, depresión, estrés y diversos desafíos emocionales, con la flexibilidad que necesitas.",
     "serviceOnlineCta": "Agendar Ahora →",
-    "serviceAcademyTitle": "Academia Virtual",
+    "serviceAcademyTitle": "Formación Continua",
     "serviceAcademyText": "Cursos y diplomados en línea para psicólogos y estudiantes, fortaleciendo competencias con enfoque ético actualizado.",
-    "serviceAcademyCta": "Explorar diplomados →",
+    "serviceAcademyCta": "Explorar oferta educativa →",
     "serviceParentingTitle": "Asesoría de Crianza",
     "serviceParentingText": "Asesoría en crianza con psicólogos: espacio seguro, herramientas prácticas, vínculo familiar y acompañamiento consciente real.",
     "serviceParentingCta": "Agendar Ahora →",
@@ -114,7 +114,7 @@
       "returningTitle": "Bienvenido de vuelta",
       "returningMessage": "Seguimos aquí para acompañarte. ¿A dónde quieres ir?",
       "goCatalog": "Ir a Psicólogos",
-      "goAcademy": "Ir a Academia",
+      "goAcademy": "Ir a Formación Continua",
       "survey": {
         "q1": "¿En qué aspecto de tu vida prefieres centrar el trabajo inicial?",
         "q1a": "En mis pensamientos actuales y en cómo cambiar mis conductas diarias.",
@@ -334,6 +334,108 @@
   },
   "common": {
     "loading": "Cargando…"
+  },
+  "formacionContinua": {
+    "metaTitle": "Formación Continua",
+    "metaDescription": "Formación Continua para profesionales de la salud mental. Conectar ideas. Expandir posibilidades.",
+    "heroEyebrow": "Formación especializada",
+    "heroTitle": "Formación Continua",
+    "heroSlogan": "Conectar ideas. Expandir posibilidades.",
+    "heroDesc": "Formación en línea para el desarrollo humano, profesional y familiar.",
+    "ctaExplore": "Explorar oferta educativa",
+    "ctaLearnMore": "Conocer más",
+    "commitmentLabel": "Nuestro compromiso",
+    "commitmentTitle": "Formación que fortalece el ejercicio profesional.",
+    "commitmentBody": "<strong>Formación Continua de Psicólogos en Red</strong> reúne cursos y diplomados en línea diseñados para actualizar conocimientos, desarrollar habilidades y llevar el aprendizaje a la práctica. Cada programa integra fundamentos teóricos, herramientas prácticas y una perspectiva humana, promoviendo el crecimiento profesional y personal. Creemos que la formación continua es una oportunidad para descubrir nuevas perspectivas, ampliar posibilidades y generar cambios significativos en los distintos ámbitos de nuestra vida.",
+    "directorQuote": "Entendemos que la práctica clínica actual demanda una formación de excelencia. Por ello, la <strong>Formación Continua de Psicólogos en Red</strong> surge para cerrar la brecha entre el aula y el consultorio, ofreciendo a la comunidad de psicólogos y estudiantes programas de especialización en línea. Nuestro objetivo es brindar herramientas prácticas que profesionalicen el quehacer clínico y eleven los estándares de la salud mental.",
+    "directorName": "Lucy Contreras",
+    "directorRole": "Directora, Psicólogos en Red",
+    "directorPhotoAlt": "Lucy Contreras, Directora de Psicólogos en Red",
+    "coordinatorQuote": "La calidad educativa requiere conocimiento, planeación y compromiso con el aprendizaje. En Psicólogos en Red, trabajamos para que cada curso y diplomado cuente con una estructura organizada, objetivos claros y una experiencia formativa que responda a las necesidades de nuestra comunidad. Desde la coordinación y gestión académica, contribuimos al desarrollo de programas que conectan el conocimiento con la práctica y promueven el crecimiento profesional y personal.",
+    "coordinatorName": "Dr. Edgardo Mota Carrillo",
+    "coordinatorRole": "Coordinador de Programas Formativos",
+    "coordinatorPhotoAlt": "Foto pendiente de Dr. Edgardo Mota Carrillo",
+    "pillarsLabel": "Nuestros pilares",
+    "pillarsTitle": "¿Por qué formarte con nosotros?",
+    "pillars": {
+      "01": {
+        "title": "Excelencia Académica",
+        "text": "Programas con contenidos actualizados y fundamentados en evidencia científica, orientados a la práctica clínica."
+      },
+      "02": {
+        "title": "Modalidad Flexible",
+        "text": "Formación en línea con acceso permanente a la plataforma, para avanzar según tus tiempos y compromisos profesionales."
+      },
+      "03": {
+        "title": "Enfoque Humano",
+        "text": "Acompañamiento cercano y visión integral que impulsa el desarrollo personal y profesional de quienes cuidan la salud mental."
+      },
+      "04": {
+        "title": "Respaldo Curricular",
+        "text": "Constancia con valor curricular al concluir tu programa."
+      }
+    },
+    "offerLabel": "Oferta educativa",
+    "offerTitle": "Explora nuestras áreas de formación",
+    "offerSubtitle": "Selecciona el área de tu interés para conocer los programas disponibles.",
+    "offerCta": "Ver programas",
+    "offerCtaArrow": "→",
+    "breadcrumbRoot": "Formación Continua",
+    "areas": {
+      "psicologia": {
+        "name": "Psicología",
+        "description": "Programas de actualización y especialización clínica para psicólogas y psicólogos: evaluación, intervención, psicoterapia y herramientas para la práctica profesional."
+      },
+      "educacion": {
+        "name": "Educación",
+        "description": "Formación para docentes, orientadores y profesionales educativos interesados en el desarrollo, el aprendizaje y el bienestar emocional en entornos escolares."
+      },
+      "empresas": {
+        "name": "Empresas",
+        "description": "Capacitación en bienestar emocional, comunicación, liderazgo y salud mental en el entorno laboral, para equipos y organizaciones."
+      },
+      "maternidad-y-crianza": {
+        "name": "Maternidad y Crianza",
+        "description": "Programas para profesionales y familias sobre acompañamiento perinatal, vínculo, desarrollo infantil y crianza respetuosa."
+      }
+    },
+    "filterAll": "Todos",
+    "filterDiplomados": "Diplomados",
+    "filterCursos": "Cursos",
+    "filterTalleres": "Talleres",
+    "filterTypeLabel": "Tipo de programa",
+    "filterModalidad": "Modalidad",
+    "filterModalidadAll": "Todas",
+    "tipoDiplomado": "DIPLOMADO",
+    "tipoCurso": "CURSO",
+    "tipoTaller": "TALLER",
+    "metaDuracion": "Duración",
+    "metaModalidad": "Modalidad",
+    "metaConstancia": "Constancia",
+    "metaConstanciaDefault": "Con valor curricular",
+    "statusOpen": "Inscripciones abiertas",
+    "statusUpcoming": "Próximo inicio: {date}",
+    "viewDetail": "Ver detalle →",
+    "programsLoading": "Cargando programas…",
+    "programsEmpty": "Muy pronto compartiremos nuevos programas en esta área",
+    "programsError": "No pudimos cargar los programas. Intenta de nuevo más tarde.",
+    "helpTitle": "¿No encuentras el programa que buscas?",
+    "helpText": "Escríbenos y te ayudamos a encontrar la formación adecuada para tu perfil.",
+    "contactCta": "Contactar",
+    "detailComingSoon": "Detalle del programa en preparación.",
+    "sectionDescription": "Descripción del programa",
+    "sectionAudience": "¿A quién va dirigido?",
+    "sectionSyllabus": "Temario",
+    "sectionFaculty": "Docentes",
+    "sectionFaqs": "Preguntas frecuentes",
+    "sectionPlaceholder": "Contenido próximamente.",
+    "factStart": "Inicio",
+    "factInvestment": "Inversión",
+    "factInvestmentPending": "Consultar",
+    "ctaEnroll": "Inscribirme",
+    "ctaRequestInfo": "Solicitar información",
+    "enrollWaDefault": "Hola! Deseo inscribirme al programa: {title}",
+    "infoWaDefault": "Hola! Deseo más información del programa: {title}"
   },
   "academia": {
     "title": "Academia Virtual",

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { FORMACION_AREA_SLUGS } from '@/lib/formacion/areas';
 
 const BASE = 'https://www.psicologosenred.com';
 
@@ -7,7 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     '',
     '/catalogo',
-    '/academia',
+    '/formacion-continua',
+    ...FORMACION_AREA_SLUGS.map((slug) => `/formacion-continua/${slug}`),
     '/nosotros',
     '/contacto',
     '/trabaja-con-nosotros',
@@ -23,6 +25,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${BASE}${path}`,
     lastModified: now,
     changeFrequency: path === '/para-ia' || path === '' ? 'weekly' : 'monthly',
-    priority: path === '' ? 1 : path === '/para-ia' || path === '/catalogo' ? 0.9 : 0.7,
+    priority:
+      path === ''
+        ? 1
+        : path === '/para-ia' ||
+            path === '/catalogo' ||
+            path === '/formacion-continua'
+          ? 0.9
+          : 0.7,
   }));
 }

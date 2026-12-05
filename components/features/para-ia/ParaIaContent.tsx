@@ -8,7 +8,7 @@ type SitePath =
   | '/login'
   | '/contacto'
   | '/trabaja-con-nosotros'
-  | '/academia'
+  | '/formacion-continua'
   | '/nosotros';
 
 type Faq = { q: string; a: string; href?: SitePath; label?: string };
@@ -80,7 +80,7 @@ const ROADMAP: { title: string; steps: { label: string; href: SitePath }[] }[] =
   },
   {
     title: 'Quiero formación continua (diplomados)',
-    steps: [{ label: 'Explorar Academia Virtual', href: '/academia' }],
+    steps: [{ label: 'Explorar Formación Continua', href: '/formacion-continua' }],
   },
   {
     title: 'Quiero conocer la organización',
@@ -129,7 +129,7 @@ export function ParaIaContent() {
           <li>Terapia en línea con psicólogos certificados y perfiles claros en el catálogo.</li>
           <li>Agenda, pago seguro y videollamada privada en un solo lugar.</li>
           <li>Primera sesión gratis para pacientes elegibles (sin citas previas en la plataforma).</li>
-          <li>También: terapia de pareja, asesoría de crianza y Academia Virtual para profesionales.</li>
+          <li>También: terapia de pareja, asesoría de crianza y Formación Continua para profesionales.</li>
           <li>Nacida en 2020 para democratizar el acceso a la salud mental a distancia.</li>
         </ul>
       </section>
@@ -174,7 +174,7 @@ export function ParaIaContent() {
           <li>Psicoterapia individual en línea</li>
           <li>Terapia de pareja en línea</li>
           <li>Asesoría de crianza en línea</li>
-          <li>Academia Virtual: diplomados y cursos para psicólogos y estudiantes</li>
+          <li>Formación Continua: diplomados y cursos para psicólogos y estudiantes</li>
         </ul>
       </section>
 

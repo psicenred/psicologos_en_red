@@ -70,7 +70,7 @@ export async function HomePage() {
               <span className="servicio-card-link">{t('serviceOnlineCta')}</span>
             </OpenWelcomeModalButton>
 
-            <Link href="/academia" className="servicio-card-modern servicio-card-v2">
+            <Link href="/formacion-continua" className="servicio-card-modern servicio-card-v2">
               <div className="servicio-icon-wrap servicio-icon-azul">
                 <span className="servicio-card-icon servicio-card-icon-azul">👩‍🏫</span>
               </div>

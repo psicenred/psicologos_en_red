@@ -1,5 +1,5 @@
 /**
- * En modo PWA instalada (standalone): ocultar Inicio y Academia, logo lleva a catálogo.
+ * En modo PWA instalada (standalone): ocultar Inicio y Formación Continua, logo lleva a catálogo.
  */
 (function () {
     var isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
@@ -13,8 +13,8 @@
     var logo = document.querySelector('.main-header .logo[href="/"]');
     if (logo) logo.setAttribute('href', '/catalogo');
 
-    // Ocultar "Inicio" y "Academia" en la navegación principal
-    document.querySelectorAll('.main-nav a[href="/"], .main-nav a[href="/academia"]').forEach(function (a) {
+    // Ocultar "Inicio" y "Formación Continua" en la navegación principal
+    document.querySelectorAll('.main-nav a[href="/"], .main-nav a[href="/formacion-continua"], .main-nav a[href="/academia"]').forEach(function (a) {
         var li = a.closest('li');
         if (li) li.style.display = 'none';
     });

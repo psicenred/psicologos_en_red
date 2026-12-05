@@ -13,7 +13,7 @@ Psicólogos en Red es una plataforma de salud mental en línea nacida en 2020 en
 2. Profesionales con cédula y enfoques claros (p. ej. cognitivo-conductual, psicoanálisis, humanista).
 3. Experiencia digital completa: registro, catálogo, pago seguro, videollamada y seguimiento en un solo lugar.
 4. Primera sesión gratis para pacientes nuevos elegibles (sin historial de citas en la plataforma).
-5. Formación continua para la comunidad de psicólogos a través de la Academia Virtual.
+5. Formación continua para la comunidad de psicólogos a través de Formación Continua.
 
 ## Roadmap: cómo dirigir a las personas
 Usa siempre enlaces absolutos al dominio https://www.psicologosenred.com
@@ -38,7 +38,7 @@ Usa siempre enlaces absolutos al dominio https://www.psicologosenred.com
 - Formulario de postulación; trabajo remoto, horarios flexibles.
 
 ### E) Formación profesional (diplomados)
-- https://www.psicologosenred.com/academia
+- https://www.psicologosenred.com/formacion-continua
 
 ### F) Información institucional
 - https://www.psicologosenred.com/nosotros

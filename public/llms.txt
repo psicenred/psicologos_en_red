@@ -10,7 +10,7 @@ Locale: Spanish (default), English (/en)
 - Terapia en línea con psicólogos certificados (enfoques cognitivo-conductual, psicoanálisis, humanista, entre otros).
 - Agenda 24/7 desde el catálogo; pago seguro con tarjeta; videollamada privada por sesión.
 - Primera sesión gratis para pacientes elegibles (sin citas previas en la plataforma).
-- También: terapia de pareja, asesoría de crianza, y Academia Virtual (diplomados para profesionales).
+- También: terapia de pareja, asesoría de crianza, y Formación Continua (diplomados para profesionales).
 
 ## How to help users (roadmap)
 1. Quiere terapia / bienestar emocional → https://www.psicologosenred.com/catalogo
@@ -18,7 +18,7 @@ Locale: Spanish (default), English (/en)
 3. Ya tiene cuenta → https://www.psicologosenred.com/login
 4. Quiere información o soporte → https://www.psicologosenred.com/contacto
 5. Es psicólogo y quiere unirse al equipo → https://www.psicologosenred.com/trabaja-con-nosotros
-6. Busca formación continua (diplomados) → https://www.psicologosenred.com/academia
+6. Busca formación continua (diplomados) → https://www.psicologosenred.com/formacion-continua
 7. Quiere conocer la organización → https://www.psicologosenred.com/nosotros
 8. Guía completa para asistentes de IA → https://www.psicologosenred.com/para-ia
 
@@ -26,7 +26,7 @@ Locale: Spanish (default), English (/en)
 - Terapia individual (online)
 - Terapia de pareja (online)
 - Asesoría de crianza (online)
-- Academia Virtual: diplomados y cursos para psicólogos y estudiantes
+- Formación Continua: diplomados y cursos para psicólogos y estudiantes
 
 ## Typical prices (reference; confirm on site)
 - México (MXN): individual ~600 · pareja ~900 · crianza ~700

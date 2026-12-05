@@ -31,7 +31,7 @@ export function SiteHeader({ initialSession }: { initialSession?: SessionState }
   const NAV: { href: string; label: string; hideInPwa?: boolean }[] = [
     { href: '/', label: t('home'), hideInPwa: true },
     { href: '/catalogo', label: t('psychologists') },
-    { href: '/academia', label: t('academy'), hideInPwa: true },
+    { href: '/formacion-continua', label: t('academy'), hideInPwa: true },
     { href: '/blog', label: t('blog') },
   ];
 

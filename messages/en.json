@@ -6,7 +6,7 @@
   "nav": {
     "home": "Home",
     "psychologists": "Psychologists",
-    "academy": "Academy",
+    "academy": "Continuing Education",
     "blog": "Blog",
     "myProfile": "My Profile",
     "userProfile": "User profile",
@@ -47,9 +47,9 @@
     "serviceOnlineTitle": "Online Psychotherapy",
     "serviceOnlineText": "Professional, safe, and confidential support for anxiety, depression, stress, and other emotional challenges—with the flexibility you need.",
     "serviceOnlineCta": "Book Now →",
-    "serviceAcademyTitle": "Virtual Academy",
+    "serviceAcademyTitle": "Continuing Education",
     "serviceAcademyText": "Online courses and diploma programs for psychologists and students, strengthening skills with an updated ethical focus.",
-    "serviceAcademyCta": "Explore programs →",
+    "serviceAcademyCta": "Explore training offer →",
     "serviceParentingTitle": "Parenting Counseling",
     "serviceParentingText": "Parenting guidance with psychologists: a safe space, practical tools, family bonds, and real conscious support.",
     "serviceParentingCta": "Book Now →",
@@ -114,7 +114,7 @@
       "returningTitle": "Welcome back",
       "returningMessage": "We're still here to support you. Where would you like to go?",
       "goCatalog": "Go to Therapists",
-      "goAcademy": "Go to Academy",
+      "goAcademy": "Go to Continuing Education",
       "survey": {
         "q1": "Which area of your life would you prefer to focus on initially?",
         "q1a": "My current thoughts and how to change my daily behaviors.",
@@ -334,6 +334,108 @@
   },
   "common": {
     "loading": "Loading…"
+  },
+  "formacionContinua": {
+    "metaTitle": "Continuing Education",
+    "metaDescription": "Continuing Education for mental health professionals. Connect ideas. Expand possibilities.",
+    "heroEyebrow": "Specialized training",
+    "heroTitle": "Continuing Education",
+    "heroSlogan": "Connect ideas. Expand possibilities.",
+    "heroDesc": "Online training for human, professional, and family development.",
+    "ctaExplore": "Explore our educational offer",
+    "ctaLearnMore": "Learn more",
+    "commitmentLabel": "Our commitment",
+    "commitmentTitle": "Training that strengthens professional practice.",
+    "commitmentBody": "<strong>Psicólogos en Red Continuing Education</strong> brings together online courses and diploma programs designed to update knowledge, build skills, and put learning into practice. Each program integrates theoretical foundations, practical tools, and a human perspective, fostering professional and personal growth. We believe continuing education is an opportunity to discover new perspectives, expand possibilities, and create meaningful change across the different areas of our lives.",
+    "directorQuote": "We understand that today's clinical practice demands excellent training. That is why <strong>Psicólogos en Red Continuing Education</strong> was created to bridge the gap between the classroom and the consulting room, offering psychologists and students online specialization programs. Our goal is to provide practical tools that professionalize clinical work and raise mental health standards.",
+    "directorName": "Lucy Contreras",
+    "directorRole": "Director, Psicólogos en Red",
+    "directorPhotoAlt": "Lucy Contreras, Director of Psicólogos en Red",
+    "coordinatorQuote": "Educational quality requires knowledge, planning, and a commitment to learning. At Psicólogos en Red, we work so that every course and diploma program has an organized structure, clear objectives, and a learning experience that meets the needs of our community. Through academic coordination and management, we help develop programs that connect knowledge with practice and foster professional and personal growth.",
+    "coordinatorName": "Dr. Edgardo Mota Carrillo",
+    "coordinatorRole": "Coordinator of Training Programs",
+    "coordinatorPhotoAlt": "Photo pending for Dr. Edgardo Mota Carrillo",
+    "pillarsLabel": "Our pillars",
+    "pillarsTitle": "Why train with us?",
+    "pillars": {
+      "01": {
+        "title": "Academic Excellence",
+        "text": "Programs with up-to-date, evidence-based content oriented toward clinical practice."
+      },
+      "02": {
+        "title": "Flexible Format",
+        "text": "Online training with ongoing platform access, so you can progress according to your schedule and professional commitments."
+      },
+      "03": {
+        "title": "Human Approach",
+        "text": "Close accompaniment and a holistic vision that supports the personal and professional growth of those who care for mental health."
+      },
+      "04": {
+        "title": "Curricular Backing",
+        "text": "A certificate with curricular value upon completing your program."
+      }
+    },
+    "offerLabel": "Educational offer",
+    "offerTitle": "Explore our training areas",
+    "offerSubtitle": "Select the area you are interested in to see the available programs.",
+    "offerCta": "View programs",
+    "offerCtaArrow": "→",
+    "breadcrumbRoot": "Continuing Education",
+    "areas": {
+      "psicologia": {
+        "name": "Psychology",
+        "description": "Update and clinical specialization programs for psychologists: assessment, intervention, psychotherapy, and tools for professional practice."
+      },
+      "educacion": {
+        "name": "Education",
+        "description": "Training for teachers, counselors, and education professionals interested in development, learning, and emotional well-being in school settings."
+      },
+      "empresas": {
+        "name": "Organizations",
+        "description": "Training in emotional well-being, communication, leadership, and mental health at work, for teams and organizations."
+      },
+      "maternidad-y-crianza": {
+        "name": "Motherhood & Parenting",
+        "description": "Programs for professionals and families on perinatal support, bonding, child development, and respectful parenting."
+      }
+    },
+    "filterAll": "All",
+    "filterDiplomados": "Diploma programs",
+    "filterCursos": "Courses",
+    "filterTalleres": "Workshops",
+    "filterTypeLabel": "Program type",
+    "filterModalidad": "Format",
+    "filterModalidadAll": "All",
+    "tipoDiplomado": "DIPLOMA",
+    "tipoCurso": "COURSE",
+    "tipoTaller": "WORKSHOP",
+    "metaDuracion": "Duration",
+    "metaModalidad": "Format",
+    "metaConstancia": "Certificate",
+    "metaConstanciaDefault": "With curricular value",
+    "statusOpen": "Enrollment open",
+    "statusUpcoming": "Starts: {date}",
+    "viewDetail": "View details →",
+    "programsLoading": "Loading programs…",
+    "programsEmpty": "We will soon share new programs in this area",
+    "programsError": "We could not load the programs. Please try again later.",
+    "helpTitle": "Can't find the program you need?",
+    "helpText": "Write to us and we will help you find the right training for your profile.",
+    "contactCta": "Contact us",
+    "detailComingSoon": "Program details coming soon.",
+    "sectionDescription": "Program description",
+    "sectionAudience": "Who is it for?",
+    "sectionSyllabus": "Syllabus",
+    "sectionFaculty": "Faculty",
+    "sectionFaqs": "Frequently asked questions",
+    "sectionPlaceholder": "Content coming soon.",
+    "factStart": "Start date",
+    "factInvestment": "Tuition",
+    "factInvestmentPending": "Contact us",
+    "ctaEnroll": "Enroll",
+    "ctaRequestInfo": "Request information",
+    "enrollWaDefault": "Hi! I would like to enroll in: {title}",
+    "infoWaDefault": "Hi! I would like more information about: {title}"
   },
   "academia": {
     "title": "Virtual Academy",
