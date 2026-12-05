@@ -4,7 +4,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiErrorMessage } from '@/lib/fetch-api';
 import { FORMACION_AREA_SLUGS, FORMACION_TIPOS } from '@/lib/formacion/areas';
-import { crearSlug } from '@/lib/blog/helpers';
+import { crearSlug } from '@/lib/slugify';
 
 const SERVER_BACKED_QUERY = {
   staleTime: Infinity,

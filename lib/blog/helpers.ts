@@ -1,4 +1,7 @@
 import { query } from '@/lib/db';
+import { crearSlug } from '@/lib/slugify';
+
+export { crearSlug };
 
 export function quitarEtiquetasHtml(html: string): string {
   if (!html) return '';
@@ -18,18 +21,6 @@ export function normalizarPalabrasClave(input: unknown): string[] {
     .map((v) => String(v || '').trim().toLowerCase())
     .filter(Boolean);
   return [...new Set(limpias)].slice(0, 25);
-}
-
-export function crearSlug(texto: unknown): string {
-  return String(texto || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9\s-]/g, '')
-    .trim()
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-+|-+$/g, '');
 }
 
 export async function slugUnico(

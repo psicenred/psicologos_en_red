@@ -1,5 +1,5 @@
-import { crearSlug } from '@/lib/blog/helpers';
 import { query } from '@/lib/db';
+import { crearSlug } from '@/lib/slugify';
 
 export { crearSlug };
 
