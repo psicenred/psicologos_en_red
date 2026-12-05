@@ -1,11 +1,14 @@
 /**
- * Pantalla completa móvil (videollamada) — perfil paciente.
+ * Pantalla completa móvil (videollamada).
  *
- * ## Rollback (sin revert de git)
- * Pon `VIDEO_MOBILE_FS_USE_PORTAL` en `false` y redespliega.
- * Vuelve al pseudo-fullscreen solo-CSS anterior (clases en body).
+ * `true` = mueve el contenedor de Daily a un overlay en `document.body`
+ * (mejor escape de overflow en iOS, pero reparentiza el iframe y en móvil
+ * suele reiniciar/romper la sesión WebRTC: negro + spinner).
  *
- * ## Rollback total
- * `git revert` del commit de este cambio.
+ * `false` = solo CSS (`video-pseudo-fullscreen` en html/body). No mueve el
+ * DOM; la llamada no se corta. Preferido en producción.
+ *
+ * ## Si hace falta el portal otra vez
+ * Pon en `true` solo tras un arreglo que NO use appendChild sobre el iframe.
  */
-export const VIDEO_MOBILE_FS_USE_PORTAL = true;
+export const VIDEO_MOBILE_FS_USE_PORTAL = false;
