@@ -1,6 +1,10 @@
 import { z } from 'zod';
 import { formatPhoneWithCountryCode } from '@/lib/phone/format';
 import { DEFAULT_PHONE_COUNTRY_DIAL } from '@/lib/phone/country-codes';
+import {
+  isBlockedEmailDomain,
+  isLikelyHumanName,
+} from '@/lib/security/registro-antispam';
 
 /** Límite de columnas en Postgres (`usuarios.telefono`, etc.). */
 export const USUARIO_TELEFONO_MAX = 20;
@@ -17,11 +21,17 @@ export const registroSchema = z
     nombre: z
       .string()
       .min(2, 'Nombre demasiado corto')
-      .max(USUARIO_NOMBRE_MAX, `Máximo ${USUARIO_NOMBRE_MAX} caracteres`),
+      .max(USUARIO_NOMBRE_MAX, `Máximo ${USUARIO_NOMBRE_MAX} caracteres`)
+      .refine((v) => isLikelyHumanName(v), {
+        message: 'Usa tu nombre real (nombre y apellido)',
+      }),
     email: z
       .string()
       .email('Correo inválido')
-      .max(USUARIO_EMAIL_MAX, 'Correo demasiado largo'),
+      .max(USUARIO_EMAIL_MAX, 'Correo demasiado largo')
+      .refine((v) => !isBlockedEmailDomain(v), {
+        message: 'Este tipo de correo no está permitido',
+      }),
     password: z.string().min(8, 'Mínimo 8 caracteres'),
     codigo_pais: z.string().min(2, 'Selecciona un código de país'),
     telefono_numero: z.string().optional(),

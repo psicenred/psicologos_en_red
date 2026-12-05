@@ -13,6 +13,11 @@ import {
   attachReferidoOnRegister,
   ensureCodigoReferido,
 } from '@/lib/referral/service';
+import {
+  canonicalizeRegistroEmail,
+  isBlockedEmailDomain,
+  isLikelyHumanName,
+} from '@/lib/security/registro-antispam';
 
 export function ensureDb(): boolean {
   return isDatabaseConfigured();
@@ -21,6 +26,8 @@ export function ensureDb(): boolean {
 export type RegisterUsuarioError = {
   code:
     | 'EMAIL_EXISTS'
+    | 'INVALID_NAME'
+    | 'BLOCKED_EMAIL'
     | 'PHONE_TOO_LONG'
     | 'FIELD_TOO_LONG'
     | 'SERVER_ERROR';
@@ -75,10 +82,45 @@ export async function registerUsuario(
 ): Promise<RegisterUsuarioResult> {
   const { nombre, password, acepto_terminos, acepto_publicidad, telefono } = body;
   const email = normalizeEmail(body.email);
+  const emailCanon = canonicalizeRegistroEmail(email);
   const rolRegistro = 'paciente';
   const refCode = body.ref_code || body.ref || '';
 
-  const existente = await query('SELECT id FROM usuarios WHERE LOWER(email) = $1', [email]);
+  if (!isLikelyHumanName(nombre)) {
+    return {
+      error: {
+        code: 'INVALID_NAME',
+        title: 'Nombre inválido',
+        body: 'Usa tu nombre real (nombre y apellido).',
+        status: 400,
+      },
+    };
+  }
+
+  if (isBlockedEmailDomain(email)) {
+    return {
+      error: {
+        code: 'BLOCKED_EMAIL',
+        title: 'Correo no permitido',
+        body: 'Este tipo de correo no se puede usar para registrarse. Prueba con Gmail, Outlook u otro correo personal.',
+        status: 400,
+      },
+    };
+  }
+
+  const existente = await query(
+    `SELECT id FROM usuarios
+     WHERE LOWER(email) = $1
+        OR (
+          LOWER(SPLIT_PART(email, '@', 2)) IN ('gmail.com', 'googlemail.com')
+          AND (
+            REPLACE(SPLIT_PART(LOWER(SPLIT_PART(email, '@', 1)), '+', 1), '.', '')
+            || '@gmail.com'
+          ) = $2
+        )
+     LIMIT 1`,
+    [email, emailCanon],
+  );
   if (existente.rows.length > 0) {
     return {
       error: {

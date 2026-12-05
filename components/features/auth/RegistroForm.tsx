@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useLocale, useTranslations } from 'next-intl';
@@ -14,6 +14,7 @@ import {
   resetTurnstileWidgets,
   TurnstileWidget,
 } from '@/components/features/auth/TurnstileWidget';
+import { FormHoneypot } from '@/components/features/public/FormHoneypot';
 import { DEFAULT_PHONE_COUNTRY_DIAL } from '@/lib/phone/country-codes';
 import { formatPhoneWithCountryCode } from '@/lib/phone/format';
 import { registroSchema, type RegistroInput } from '@/lib/schemas/auth';
@@ -23,12 +24,14 @@ import {
   navigateAfterRegistroSuccess,
   parseRegistroPayload,
 } from '@/lib/auth/registro-response';
+import { HONEYPOT_FIELD_NAME } from '@/lib/security/honeypot';
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() || '';
 
 export function RegistroForm() {
   const t = useTranslations('auth');
   const locale = useLocale();
+  const formRef = useRef<HTMLFormElement>(null);
   const [error, setError] = useState('');
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const {
@@ -57,6 +60,9 @@ export function RegistroForm() {
       data.codigo_pais || DEFAULT_PHONE_COUNTRY_DIAL,
       data.telefono_numero ?? '',
     );
+    const honeypotValue = formRef.current
+      ? String(new FormData(formRef.current).get(HONEYPOT_FIELD_NAME) ?? '')
+      : '';
     const params: Record<string, string> = {
       nombre: data.nombre,
       email: data.email,
@@ -64,6 +70,7 @@ export function RegistroForm() {
       telefono,
       rol: 'paciente',
       acepto_terminos: 'on',
+      [HONEYPOT_FIELD_NAME]: honeypotValue,
     };
     if (data.acepto_publicidad) {
       params.acepto_publicidad = 'on';
@@ -108,6 +115,14 @@ export function RegistroForm() {
         setError(t('emailAlreadyRegistered'));
         return;
       }
+      if (result.code === 'INVALID_NAME') {
+        setError(t('invalidName'));
+        return;
+      }
+      if (result.code === 'BLOCKED_EMAIL') {
+        setError(t('blockedEmail'));
+        return;
+      }
       if (result.code === 'PHONE_TOO_LONG') {
         setError(t('phoneTooLong'));
         return;
@@ -145,10 +160,15 @@ export function RegistroForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+    <form
+      ref={formRef}
+      onSubmit={handleSubmit(onSubmit)}
+      className="relative space-y-4"
+    >
+      <FormHoneypot />
       <div>
         <Label htmlFor="nombre">{t('name')}</Label>
-        <Input id="nombre" {...register('nombre')} />
+        <Input id="nombre" {...register('nombre')} placeholder={t('namePlaceholder')} />
         {errors.nombre ? <p className="text-xs text-destructive">{errors.nombre.message}</p> : null}
       </div>
       <div>

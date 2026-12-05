@@ -6,6 +6,8 @@ import {
   redirectGet,
 } from '@/lib/auth/api';
 import { ensureDb, registerUsuario } from '@/lib/auth/service';
+import { HONEYPOT_FIELD_NAME, isHoneypotTriggered } from '@/lib/security/honeypot';
+import { logSecurityEvent } from '@/lib/security/logger';
 import { enforceRateLimit } from '@/lib/security/rate-limit';
 import { getRequestClientIp, verifyTurnstileToken } from '@/lib/security/turnstile';
 
@@ -50,6 +52,23 @@ export async function POST(request: Request) {
 
   try {
     const body = await parseFormBody(request);
+
+    const honeypot = body[HONEYPOT_FIELD_NAME] ?? body.company_url;
+    if (isHoneypotTriggered(honeypot)) {
+      const ip = getRequestClientIp(request);
+      logSecurityEvent('honeypot', 'Registro honeypot triggered', { ip });
+      // Responder como éxito para no enseñar a los bots
+      if (json) {
+        return NextResponse.json(
+          { ok: true, redirect: '/registro-exitoso' },
+          {
+            status: 200,
+            headers: { 'Content-Type': 'application/json; charset=utf-8' },
+          },
+        );
+      }
+      return redirectGet(new URL('/registro-exitoso', request.url));
+    }
 
     const captcha = await verifyTurnstileToken(
       typeof body.cf_turnstile_response === 'string'
