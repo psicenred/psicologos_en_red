@@ -1,3 +1,84 @@
+import type { ReactNode } from 'react';
+
+export type SortDir = 'asc' | 'desc';
+export type SortState = { key: string; dir: SortDir };
+
+function compareSortValues(a: unknown, b: unknown): number {
+  if (a == null && b == null) return 0;
+  if (a == null || a === '') return 1;
+  if (b == null || b === '') return -1;
+
+  if (typeof a === 'boolean' && typeof b === 'boolean') {
+    return Number(a) - Number(b);
+  }
+
+  const na = typeof a === 'number' ? a : Number(a);
+  const nb = typeof b === 'number' ? b : Number(b);
+  if (!Number.isNaN(na) && !Number.isNaN(nb) && String(a).trim() !== '' && String(b).trim() !== '') {
+    // Evitar tratar teléfonos/ids con formato raro: solo si ambos son numéricos "puros"
+    const aNumLike = /^-?\d+(\.\d+)?$/.test(String(a).trim());
+    const bNumLike = /^-?\d+(\.\d+)?$/.test(String(b).trim());
+    if (aNumLike && bNumLike) return na - nb;
+  }
+
+  return String(a).localeCompare(String(b), 'es', {
+    sensitivity: 'base',
+    numeric: true,
+  });
+}
+
+export function sortAdminRows<T>(
+  rows: T[],
+  sort: SortState | null,
+  getValue: (row: T, key: string) => unknown,
+): T[] {
+  if (!sort) return rows;
+  const { key, dir } = sort;
+  return [...rows].sort((ra, rb) => {
+    const cmp = compareSortValues(getValue(ra, key), getValue(rb, key));
+    return dir === 'asc' ? cmp : -cmp;
+  });
+}
+
+export function nextAdminSort(current: SortState | null, key: string): SortState {
+  if (current?.key === key) {
+    return { key, dir: current.dir === 'asc' ? 'desc' : 'asc' };
+  }
+  return { key, dir: 'asc' };
+}
+
+export function SortableTh({
+  label,
+  columnKey,
+  sort,
+  onSort,
+  title,
+}: {
+  label: ReactNode;
+  columnKey: string;
+  sort: SortState | null;
+  onSort: (key: string) => void;
+  title?: string;
+}) {
+  const active = sort?.key === columnKey;
+  const arrow = !active ? '↕' : sort.dir === 'asc' ? '↑' : '↓';
+  return (
+    <th title={title}>
+      <button
+        type="button"
+        className={`admin-sort-th${active ? ' is-active' : ''}`}
+        onClick={() => onSort(columnKey)}
+        aria-label={`Ordenar por ${typeof label === 'string' ? label : columnKey}`}
+      >
+        <span>{label}</span>
+        <span className="admin-sort-arrow" aria-hidden="true">
+          {arrow}
+        </span>
+      </button>
+    </th>
+  );
+}
+
 export function estadoBadgeClass(estado: string): string {
   const e = (estado || '').toLowerCase();
   if (e === 'confirmada') return 'badge-confirmada';

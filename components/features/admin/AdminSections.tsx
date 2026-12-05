@@ -9,6 +9,10 @@ import {
   estadoBadgeClass,
   formatFecha,
   formatHora,
+  nextAdminSort,
+  sortAdminRows,
+  SortableTh,
+  type SortState,
 } from '@/components/features/admin/admin-helpers';
 import { apiErrorMessage } from '@/lib/fetch-api';
 import { updatePsicologoVisibilidadAction, saveAdminVideoConfigAction } from '@/lib/admin/actions';
@@ -411,6 +415,36 @@ export function AdminCitasSection({
 type VisibilidadCampo = 'visible_mexico' | 'visible_internacional';
 type PendingToggle = { id: number; campo: VisibilidadCampo } | null;
 
+function psicologoSortValue(row: Record<string, unknown>, key: string): unknown {
+  if (key === 'visible_mexico' || key === 'visible_internacional') {
+    return toBool(row[key]);
+  }
+  if (
+    key === 'id' ||
+    key === 'citas_hoy' ||
+    key === 'total_citas' ||
+    key === 'calificacion' ||
+    key === 'opiniones_negativas'
+  ) {
+    return Number(row[key] ?? 0);
+  }
+  return row[key];
+}
+
+function pacienteSortValue(row: Record<string, unknown>, key: string): unknown {
+  if (key === 'dias_sin_cita') {
+    const raw = diasSinCita(
+      row.ultima_cita as string | Date | null | undefined,
+      row.citas_futuras as string | number | null | undefined,
+    );
+    if (raw === '—') return null;
+    return Number(raw);
+  }
+  if (key === 'acepto_publicidad') return Boolean(row.acepto_publicidad);
+  if (key === 'id' || key === 'total_citas') return Number(row[key] ?? 0);
+  return row[key];
+}
+
 export function AdminPsicologosSection({
   initialData,
 }: {
@@ -419,6 +453,7 @@ export function AdminPsicologosSection({
   const qc = useQueryClient();
   const mutationToken = initialData?.mutationToken ?? '';
   const [busqueda, setBusqueda] = useState('');
+  const [sort, setSort] = useState<SortState | null>({ key: 'id', dir: 'asc' });
   const [visibilidadError, setVisibilidadError] = useState<string | null>(null);
   const [pendingToggle, setPendingToggle] = useState<PendingToggle>(null);
 
@@ -508,13 +543,15 @@ export function AdminPsicologosSection({
 
   const filtrados = useMemo(() => {
     const q = busqueda.trim().toLowerCase();
-    if (!q) return psicologos;
-    return psicologos.filter((p: Record<string, unknown>) =>
-      String(p.nombre || '')
-        .toLowerCase()
-        .includes(q),
-    );
-  }, [psicologos, busqueda]);
+    const filtered = !q
+      ? psicologos
+      : psicologos.filter((p: Record<string, unknown>) =>
+          String(p.nombre || '')
+            .toLowerCase()
+            .includes(q),
+        );
+    return sortAdminRows(filtered, sort, psicologoSortValue);
+  }, [psicologos, busqueda, sort]);
 
   return (
     <section id="psicologos" className="admin-section active">
@@ -542,16 +579,28 @@ export function AdminPsicologosSection({
         <table>
           <thead>
             <tr>
-              <th>ID</th>
-              <th>Nombre</th>
-              <th>Email</th>
-              <th>Teléfono</th>
-              <th title="Visible en catálogo para México (MXN)">🇲🇽 México</th>
-              <th title="Visible en catálogo para internacional (USD)">🌎 Internacional</th>
-              <th>Citas Hoy</th>
-              <th>Total Citas</th>
-              <th>Calificación</th>
-              <th>Opiniones &lt;3⭐</th>
+              <SortableTh label="ID" columnKey="id" sort={sort} onSort={(k) => setSort(nextAdminSort(sort, k))} />
+              <SortableTh label="Nombre" columnKey="nombre" sort={sort} onSort={(k) => setSort(nextAdminSort(sort, k))} />
+              <SortableTh label="Email" columnKey="email" sort={sort} onSort={(k) => setSort(nextAdminSort(sort, k))} />
+              <SortableTh label="Teléfono" columnKey="telefono" sort={sort} onSort={(k) => setSort(nextAdminSort(sort, k))} />
+              <SortableTh
+                label="🇲🇽 México"
+                columnKey="visible_mexico"
+                sort={sort}
+                onSort={(k) => setSort(nextAdminSort(sort, k))}
+                title="Visible en catálogo para México (MXN)"
+              />
+              <SortableTh
+                label="🌎 Internacional"
+                columnKey="visible_internacional"
+                sort={sort}
+                onSort={(k) => setSort(nextAdminSort(sort, k))}
+                title="Visible en catálogo para internacional (USD)"
+              />
+              <SortableTh label="Citas Hoy" columnKey="citas_hoy" sort={sort} onSort={(k) => setSort(nextAdminSort(sort, k))} />
+              <SortableTh label="Total Citas" columnKey="total_citas" sort={sort} onSort={(k) => setSort(nextAdminSort(sort, k))} />
+              <SortableTh label="Calificación" columnKey="calificacion" sort={sort} onSort={(k) => setSort(nextAdminSort(sort, k))} />
+              <SortableTh label="Opiniones <3⭐" columnKey="opiniones_negativas" sort={sort} onSort={(k) => setSort(nextAdminSort(sort, k))} />
             </tr>
           </thead>
           <tbody>
@@ -627,6 +676,7 @@ export function AdminPacientesSection({
   initialData?: AdminPanelInitialData | null;
 }) {
   const [busqueda, setBusqueda] = useState('');
+  const [sort, setSort] = useState<SortState | null>({ key: 'id', dir: 'asc' });
 
   const {
     data: pacientes = [],
@@ -643,13 +693,15 @@ export function AdminPacientesSection({
 
   const filtrados = useMemo(() => {
     const q = busqueda.trim().toLowerCase();
-    if (!q) return pacientes;
-    return pacientes.filter((p: Record<string, unknown>) => {
-      const nombre = String(p.nombre || '').toLowerCase();
-      const email = String(p.email || '').toLowerCase();
-      return nombre.includes(q) || email.includes(q);
-    });
-  }, [pacientes, busqueda]);
+    const filtered = !q
+      ? pacientes
+      : pacientes.filter((p: Record<string, unknown>) => {
+          const nombre = String(p.nombre || '').toLowerCase();
+          const email = String(p.email || '').toLowerCase();
+          return nombre.includes(q) || email.includes(q);
+        });
+    return sortAdminRows(filtered, sort, pacienteSortValue);
+  }, [pacientes, busqueda, sort]);
 
   return (
     <section id="pacientes" className="admin-section active">
@@ -674,16 +726,16 @@ export function AdminPacientesSection({
         <table>
           <thead>
             <tr>
-              <th>ID</th>
-              <th>Nombre</th>
-              <th>Email</th>
-              <th>Teléfono</th>
-              <th>Contacto emergencia</th>
-              <th>Total Citas</th>
-              <th>Días sin cita</th>
-              <th>Psicólogo</th>
-              <th>Motivo consulta</th>
-              <th>Acepta Promo</th>
+              <SortableTh label="ID" columnKey="id" sort={sort} onSort={(k) => setSort(nextAdminSort(sort, k))} />
+              <SortableTh label="Nombre" columnKey="nombre" sort={sort} onSort={(k) => setSort(nextAdminSort(sort, k))} />
+              <SortableTh label="Email" columnKey="email" sort={sort} onSort={(k) => setSort(nextAdminSort(sort, k))} />
+              <SortableTh label="Teléfono" columnKey="telefono" sort={sort} onSort={(k) => setSort(nextAdminSort(sort, k))} />
+              <SortableTh label="Contacto emergencia" columnKey="contacto_emergencia" sort={sort} onSort={(k) => setSort(nextAdminSort(sort, k))} />
+              <SortableTh label="Total Citas" columnKey="total_citas" sort={sort} onSort={(k) => setSort(nextAdminSort(sort, k))} />
+              <SortableTh label="Días sin cita" columnKey="dias_sin_cita" sort={sort} onSort={(k) => setSort(nextAdminSort(sort, k))} />
+              <SortableTh label="Psicólogo" columnKey="psicologo" sort={sort} onSort={(k) => setSort(nextAdminSort(sort, k))} />
+              <SortableTh label="Motivo consulta" columnKey="motivo_consulta" sort={sort} onSort={(k) => setSort(nextAdminSort(sort, k))} />
+              <SortableTh label="Acepta Promo" columnKey="acepto_publicidad" sort={sort} onSort={(k) => setSort(nextAdminSort(sort, k))} />
             </tr>
           </thead>
           <tbody>

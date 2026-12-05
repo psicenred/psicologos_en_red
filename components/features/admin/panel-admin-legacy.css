@@ -254,6 +254,36 @@
   text-transform: uppercase;
 }
 
+.admin-sort-th {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.admin-sort-th:hover,
+.admin-sort-th.is-active {
+  color: var(--primario-rosa, #ed87af);
+}
+
+.admin-sort-arrow {
+  font-size: 0.75rem;
+  opacity: 0.55;
+}
+
+.admin-sort-th.is-active .admin-sort-arrow {
+  opacity: 1;
+}
+
 .admin-table-container td {
   color: #333;
   font-size: 0.95rem;
